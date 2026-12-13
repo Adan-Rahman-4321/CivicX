@@ -55,6 +55,9 @@
     <color name="civicx_inverse_on_surface">#F1F1EF</color>
     <color name="civicx_inverse_primary">#ADCEBE</color>
 
+    <!-- Alias used in drawer header subtitle text -->
+    <color name="civicx_mint_on_primary">#ADCEBE</color>
+
     <!-- Hero card specific surfaces matching light vs dark Stitch cards -->
     <color name="civicx_hero_bg">#163328</color>
     <color name="civicx_hero_on_bg">#FFFFFF</color>

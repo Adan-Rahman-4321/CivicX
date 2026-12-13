@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
@@ -39,9 +40,23 @@
             android:id="@+id/tv_reward_cost"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
             android:text="450"
             android:textAppearance="@style/TextAppearance.CivicX.MonoMd"
             android:textColor="@color/civicx_secondary" />
+
+        <!--
+            Assignment 3 — Popup Menu anchor.
+            Tapping ⋮ shows menu_reward_popup.xml via PopupMenu in WalletFragment.
+        -->
+        <ImageView
+            android:id="@+id/btn_reward_more"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:contentDescription="More options"
+            android:padding="2dp"
+            android:src="@drawable/ic_more_vert"
+            app:tint="@color/civicx_on_surface_variant" />
     </LinearLayout>
 
     <TextView

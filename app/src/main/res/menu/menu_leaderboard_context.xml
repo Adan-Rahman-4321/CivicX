@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Context Menu — shown on long-press of a leaderboard row.
+    Satisfies the "Context Menu for item-specific actions" requirement.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/ctx_view_profile"
+        android:title="View Profile" />
+
+    <item
+        android:id="@+id/ctx_challenge"
+        android:title="Challenge This User" />
+
+    <item
+        android:id="@+id/ctx_copy_name"
+        android:title="Copy Name" />
+
+</menu>

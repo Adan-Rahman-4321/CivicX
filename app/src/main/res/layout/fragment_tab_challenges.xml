@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fragment shown in the "Challenges" tab of LeaderboardsChallengesActivity.
+    Contains the community challenges list and the Verify Mission action.
+    Satisfies the "Tab Navigation" requirement.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/civicx_surface"
+    android:orientation="vertical">
+
+    <!-- Action row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/gutter_md">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Community Challenges"
+            android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+            android:textColor="@color/civicx_on_surface" />
+
+        <TextView
+            android:id="@+id/btn_verify_mission"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:padding="4dp"
+            android:text="Verify Mission"
+            android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+            android:textColor="@color/civicx_secondary" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/civicx_outline_variant" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:id="@+id/challenges_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_md" />
+
+    </ScrollView>
+</LinearLayout>

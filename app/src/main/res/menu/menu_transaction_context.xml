@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Context Menu — shown on long-press of a transaction row in WalletFragment.
+    Assignment 3 requirement: Context Menu on RecyclerView items.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/ctx_tx_share"
+        android:title="Share Transaction" />
+
+    <item
+        android:id="@+id/ctx_tx_copy"
+        android:title="Copy Details" />
+
+    <item
+        android:id="@+id/ctx_tx_report"
+        android:title="Report Issue" />
+
+</menu>

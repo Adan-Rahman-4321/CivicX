@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Navigation Drawer header — shows user name, CivicID, tier badge, and coin balance.
+    Data is populated at runtime in MainActivity.java.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/civicx_primary"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:paddingTop="40dp"
+    android:paddingBottom="20dp">
+
+    <!-- Avatar circle with initials -->
+    <FrameLayout
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_avatar_ring">
+
+        <TextView
+            android:id="@+id/tv_drawer_initials"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="AR"
+            android:textAppearance="@style/TextAppearance.CivicX.TitleMd"
+            android:textColor="@color/civicx_on_primary" />
+    </FrameLayout>
+
+    <!-- User full name -->
+    <TextView
+        android:id="@+id/tv_drawer_name"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Adan Rahman"
+        android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+        android:textColor="@color/civicx_on_primary" />
+
+    <!-- CivicID + Tier row -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tv_drawer_civic_id"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="CX-2026-8419"
+            android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+            android:textColor="@color/civicx_mint_on_primary" />
+
+        <TextView
+            android:id="@+id/tv_drawer_tier"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_success"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingTop="2dp"
+            android:paddingBottom="2dp"
+            android:text="Gold Tier"
+            android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+            android:textColor="@color/civicx_on_success_container" />
+    </LinearLayout>
+
+    <!-- Coin balance row -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:layout_width="14dp"
+            android:layout_height="14dp"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="Coins"
+            android:src="@drawable/ic_coin"
+            app:tint="@color/civicx_on_primary" />
+
+        <TextView
+            android:id="@+id/tv_drawer_balance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1,840 CivicCoins"
+            android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+            android:textColor="@color/civicx_on_primary" />
+    </LinearLayout>
+
+</LinearLayout>

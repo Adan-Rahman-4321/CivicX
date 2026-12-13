@@ -61,4 +61,6 @@
     <color name="civicx_map_park">#1F3529</color>
     <color name="civicx_map_road">#2C312E</color>
     <color name="civicx_map_water">#173038</color>
+    <!-- Alias for drawer header on dark background -->
+    <color name="civicx_mint_on_primary">#ADCEBE</color>
 </resources>

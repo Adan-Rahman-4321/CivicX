@@ -11,6 +11,10 @@
     <string name="nav_wallet">Wallet</string>
     <string name="nav_profile">Profile</string>
 
+    <!-- Navigation Drawer open/close accessibility strings -->
+    <string name="drawer_open">Open navigation drawer</string>
+    <string name="drawer_close">Close navigation drawer</string>
+
     <!-- ── Sign In screen ─────────────────────────────────────────────── -->
     <string name="signin_tab_signin">Sign In</string>
     <string name="signin_tab_register">Create Account</string>

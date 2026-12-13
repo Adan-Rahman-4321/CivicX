@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Options Menu — appears in the action overflow (⋮) of MainActivity.
+    Satisfies the "Options Menu with app-level actions" requirement.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/opt_dashboard"
+        android:icon="@drawable/ic_recycling"
+        android:title="Dashboard"
+        app:showAsAction="ifRoom" />
+
+    <item
+        android:id="@+id/opt_leaderboard"
+        android:icon="@drawable/ic_trophy"
+        android:title="Leaderboards"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/opt_scan"
+        android:icon="@drawable/ic_camera"
+        android:title="Scan Waste"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/opt_edit_profile"
+        android:icon="@drawable/ic_person"
+        android:title="Edit Profile"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/opt_share_card"
+        android:icon="@drawable/ic_share"
+        android:title="Share CivicCard"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/opt_sign_out"
+        android:icon="@drawable/ic_lock"
+        android:title="Sign Out"
+        app:showAsAction="never" />
+
+</menu>

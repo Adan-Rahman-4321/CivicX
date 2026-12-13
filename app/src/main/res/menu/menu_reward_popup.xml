@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Popup Menu — shown on the ⋮ button of each reward card.
+    Satisfies the "Popup Menu for individual items" requirement.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/popup_share_reward"
+        android:title="Share Reward" />
+
+    <item
+        android:id="@+id/popup_add_wishlist"
+        android:title="Add to Wishlist" />
+
+    <item
+        android:id="@+id/popup_view_partner"
+        android:title="View Partner Info" />
+
+</menu>

@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Fragment shown in the "Leaderboard" tab of LeaderboardsChallengesActivity.
+    Contains the period/scope filter row and the standings list.
+    Satisfies the "Tab Navigation" requirement.
+-->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/civicx_surface"
+    android:orientation="vertical">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_md">
+
+            <!-- Period filter row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/bg_segmented_track"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <TextView
+                    android:id="@+id/ptab_daily"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:text="Daily"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_on_surface_variant" />
+
+                <TextView
+                    android:id="@+id/ptab_weekly"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_segmented_active"
+                    android:gravity="center"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:text="Weekly"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_on_surface" />
+
+                <TextView
+                    android:id="@+id/ptab_monthly"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:text="Monthly"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_on_surface_variant" />
+
+                <TextView
+                    android:id="@+id/ptab_alltime"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:paddingTop="7dp"
+                    android:paddingBottom="7dp"
+                    android:text="All-time"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_on_surface_variant" />
+            </LinearLayout>
+
+            <!-- Scope chips -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/scope_neighborhood"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_icon_primary"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="Oak Park"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_primary" />
+
+                    <TextView
+                        android:id="@+id/scope_city"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_pill_outlined"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="Citywide"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/scope_university"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_pill_outlined"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="University"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/scope_workplace"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_pill_outlined"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="Workplace"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/scope_friends"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_outlined"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="Friends"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Standings list (populated at runtime by LeaderboardTabFragment) -->
+            <LinearLayout
+                android:id="@+id/leaderboard_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

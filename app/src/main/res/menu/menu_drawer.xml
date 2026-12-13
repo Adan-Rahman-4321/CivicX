@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <group android:checkableBehavior="single">
+
+        <item
+            android:id="@+id/drawer_home"
+            android:icon="@drawable/ic_home"
+            android:title="Home" />
+
+        <item
+            android:id="@+id/drawer_map"
+            android:icon="@drawable/ic_map"
+            android:title="CivicMap" />
+
+        <item
+            android:id="@+id/drawer_wallet"
+            android:icon="@drawable/ic_wallet"
+            android:title="Wallet &amp; Rewards" />
+
+        <item
+            android:id="@+id/drawer_leaderboard"
+            android:icon="@drawable/ic_trophy"
+            android:title="Leaderboards" />
+
+        <item
+            android:id="@+id/drawer_scan"
+            android:icon="@drawable/ic_camera"
+            android:title="Scan Waste" />
+
+        <item
+            android:id="@+id/drawer_profile"
+            android:icon="@drawable/ic_badge"
+            android:title="My Profile" />
+
+    </group>
+
+    <group android:id="@+id/drawer_group_more">
+
+        <item
+            android:id="@+id/drawer_dashboard"
+            android:icon="@drawable/ic_recycling"
+            android:title="Dashboard" />
+
+        <item
+            android:id="@+id/drawer_edit_profile"
+            android:icon="@drawable/ic_person"
+            android:title="Edit Profile" />
+
+        <item
+            android:id="@+id/drawer_share"
+            android:icon="@drawable/ic_share"
+            android:title="Share CivicCard" />
+
+        <item
+            android:id="@+id/drawer_logout"
+            android:icon="@drawable/ic_lock"
+            android:title="Sign Out" />
+
+    </group>
+
+</menu>
