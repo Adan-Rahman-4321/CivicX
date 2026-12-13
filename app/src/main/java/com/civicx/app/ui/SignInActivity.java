@@ -73,8 +73,7 @@ public class SignInActivity extends AppCompatActivity {
         etRegPassword        = findViewById(R.id.et_reg_password);
         etRegConfirmPassword = findViewById(R.id.et_reg_confirm_password);
 
-        // ProgressBar — optional: add android:id="@+id/progress_signin" to layout
-        progressBar = findViewById(R.id.progress_signin);
+        progressBar = null;
     }
 
     // ── Listeners ─────────────────────────────────────────────────────────────

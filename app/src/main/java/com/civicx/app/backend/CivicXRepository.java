@@ -30,7 +30,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Random;
-
 /**
  * Single source of truth repository over SQLite for all CivicX modules.
  */
@@ -454,8 +453,31 @@ public class CivicXRepository {
         return 0;
     }
 
-    public long getSecondsSinceLastBinSubmission(long userId, long binId) {
+    /** FR-4.8 — Number of verification events submitted in the last 60 minutes. */
+    public int getActionsInLastHour(long userId) {
         SQLiteDatabase db = dbHelper.getReadableDatabase();
+        long oneHourAgo = System.currentTimeMillis() - 3_600_000L;
+        try (Cursor c = db.rawQuery(
+                "SELECT COUNT(*) FROM verification_events WHERE user_id = ? AND created_at >= ?",
+                new String[]{String.valueOf(userId), String.valueOf(oneHourAgo)})) {
+            if (c.moveToFirst()) return c.getInt(0);
+        }
+        return 0;
+    }
+
+    /** FR-4.8 — Number of distinct bins scanned in the last 15 minutes (bin-sweep detection). */
+    public int getDistinctBinsLast15Min(long userId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        long fifteenMinAgo = System.currentTimeMillis() - 900_000L;
+        try (Cursor c = db.rawQuery(
+                "SELECT COUNT(DISTINCT bin_id) FROM verification_events WHERE user_id = ? AND created_at >= ?",
+                new String[]{String.valueOf(userId), String.valueOf(fifteenMinAgo)})) {
+            if (c.moveToFirst()) return c.getInt(0);
+        }
+        return 0;
+    }
+
+    public long getSecondsSinceLastBinSubmission(long userId, long binId) {
         try (Cursor c = db.rawQuery(
                 "SELECT MAX(created_at) FROM verification_events WHERE user_id = ? AND bin_id = ? AND status IN ('APPROVED', 'FLAGGED')",
                 new String[]{String.valueOf(userId), String.valueOf(binId)})) {
@@ -580,6 +602,30 @@ public class CivicXRepository {
                 outcome.message = "+" + coinValue + " CivicCoins credited for " + capitalize(categoryKey) + " at " + bin.name + ".";
 
                 NotificationHelper.notifyCoinCredit(appContext, user, outcome.message);
+
+                // ── FR-12.2 / FR-12.3 — Smart AI-driven notifications ─────────
+                // SmartNotificationAI analyses streak risk, tier-ups, etc.
+                // and returns only the notifications that are actually needed.
+                User refreshed = getUserById(userId);
+                if (refreshed != null) {
+                    java.util.List<SmartNotificationAI.SmartNotification> smartNots =
+                            SmartNotificationAI.getInstance().evaluate(
+                                    refreshed,
+                                    oldTier,          // tier before this action
+                                    null,             // badge name (null = no new badge this event)
+                                    null,             // challenge name (handled separately)
+                                    false);           // leaderboard rank change (async)
+
+                    for (SmartNotificationAI.SmartNotification sn : smartNots) {
+                        if (sn.sendPush) {
+                            if (sn.type == SmartNotificationAI.NotificationType.TIER_UNLOCKED) {
+                                NotificationHelper.notifyTierUpgrade(appContext, refreshed);
+                            } else if (sn.type == SmartNotificationAI.NotificationType.STREAK_AT_RISK) {
+                                NotificationHelper.scheduleStreakAlert(appContext, refreshed, sn.delayMinutes);
+                            }
+                        }
+                    }
+                }
             } finally {
                 db.endTransaction();
             }

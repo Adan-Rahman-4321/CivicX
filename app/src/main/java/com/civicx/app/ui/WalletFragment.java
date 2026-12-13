@@ -100,9 +100,9 @@ public class WalletFragment extends Fragment {
 
         // Single-tap: open voucher pass if the tx originated from a redemption
         txAdapter.setOnItemClickListener((tx, pos) -> {
-            if ("DEBIT".equals(tx.txType) && tx.referenceId > 0) {
+            if (tx.txType != null && tx.txType.startsWith("DEBIT") && tx.id > 0) {
                 Intent i = new Intent(requireContext(), RewardVoucherPassActivity.class);
-                i.putExtra("voucher_id", tx.referenceId);
+                i.putExtra("voucher_id", tx.id);
                 startActivity(i);
             }
         });
@@ -281,11 +281,11 @@ public class WalletFragment extends Fragment {
             int id = item.getItemId();
             if (id == R.id.popup_share_reward) {
                 Toast.makeText(requireContext(),
-                        "Sharing "" + reward.title + """, Toast.LENGTH_SHORT).show();
+                        "Sharing \"" + reward.title + "\"", Toast.LENGTH_SHORT).show();
                 return true;
             } else if (id == R.id.popup_add_wishlist) {
                 Toast.makeText(requireContext(),
-                        "Added "" + reward.title + "" to wishlist", Toast.LENGTH_SHORT).show();
+                        "Added \"" + reward.title + "\" to wishlist", Toast.LENGTH_SHORT).show();
                 return true;
             } else if (id == R.id.popup_view_partner) {
                 Toast.makeText(requireContext(),

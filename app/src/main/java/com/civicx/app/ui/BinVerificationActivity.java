@@ -22,6 +22,7 @@ import androidx.core.content.ContextCompat;
 
 import com.civicx.app.R;
 import com.civicx.app.backend.CivicXRepository;
+import com.civicx.app.backend.FraudDetectionAI;
 import com.civicx.app.backend.GeoUtils;
 import com.civicx.app.backend.QrCodeGenerator;
 import com.civicx.app.model.CivicBin;
@@ -242,9 +243,35 @@ public class BinVerificationActivity extends AppCompatActivity {
         if (user == null || selectedBin == null) return;
 
         double[] latLng = getEffectiveUserLatLng();
+
+        // ── FR-4.8: AI-enhanced fraud pre-screen ─────────────────────────────
+        FraudDetectionAI.FraudInput fraudInput = new FraudDetectionAI.FraudInput();
+        fraudInput.eventsLastHour          = repo.getActionsInLastHour(user.id);
+        fraudInput.distinctBinsLast15Min   = repo.getDistinctBinsLast15Min(user.id);
+        fraudInput.lifetimeVerifiedActions = user.verifiedActionsCount;
+        fraudInput.pendingCoinAward        = categoryCoins;
+        fraudInput.localHourOfDay          = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY);
+        fraudInput.isEmulator              = false; // FraudDetectionAI checks Build.MODEL internally
+
+        FraudDetectionAI.FraudResult fraud =
+                FraudDetectionAI.getInstance().evaluate(fraudInput);
+
+        // Hard block — FR-4.8: route to admin review without auto-approving
+        if (fraud.decision == FraudDetectionAI.Decision.REJECT) {
+            Intent i = new Intent(this, VerificationStatesActivity.class);
+            i.putExtra("initial_state", "flagged");
+            i.putExtra("detail_msg", "Verification blocked: " + fraud.reason);
+            startActivity(i);
+            return;
+        }
+
+        // FLAG decision: still attempt verification but pass fraud score so
+        // VerificationRewardEngine can route to admin queue
+        boolean locationSpoofSuspected = fraud.decision == FraudDetectionAI.Decision.FLAG;
+
         VerificationOutcome outcome = repo.verifyBinDeposit(
                 user.id, scanId, selectedBin.binCode, categoryKey,
-                eventType, latLng[0], latLng[1], false);
+                eventType, latLng[0], latLng[1], locationSpoofSuspected);
 
         refreshVerificationChecks();
 
