@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.CivicX" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/civicx_primary</item>
+        <item name="colorOnPrimary">@color/civicx_on_primary</item>
+        <item name="colorPrimaryContainer">@color/civicx_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/civicx_on_primary_container</item>
+        <item name="colorSecondary">@color/civicx_secondary</item>
+        <item name="colorOnSecondary">@color/civicx_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/civicx_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/civicx_on_secondary_container</item>
+        <item name="colorError">@color/civicx_error</item>
+        <item name="colorOnError">@color/civicx_on_error</item>
+        <item name="colorErrorContainer">@color/civicx_error_container</item>
+        <item name="colorOnErrorContainer">@color/civicx_on_error_container</item>
+        <item name="android:colorBackground">@color/civicx_background</item>
+        <item name="colorSurface">@color/civicx_surface</item>
+        <item name="colorOnSurface">@color/civicx_on_surface</item>
+        <item name="colorSurfaceVariant">@color/civicx_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/civicx_on_surface_variant</item>
+        <item name="colorOutline">@color/civicx_outline</item>
+        <item name="colorOutlineVariant">@color/civicx_outline_variant</item>
+        <item name="android:statusBarColor">@color/civicx_surface</item>
+        <item name="android:navigationBarColor">@color/civicx_surface_container_lowest</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

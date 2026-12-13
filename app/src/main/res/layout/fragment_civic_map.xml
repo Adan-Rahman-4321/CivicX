@@ -1,0 +1,320 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/civicx_surface"
+    android:orientation="vertical">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/civicx_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gutter_md"
+        android:paddingEnd="@dimen/gutter_md"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <FrameLayout
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_icon_primary">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:contentDescription="CivicMap"
+                android:src="@drawable/ic_recycling"
+                app:tint="@color/civicx_on_primary" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="CivicMap"
+            android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+            android:textColor="@color/civicx_on_surface" />
+
+        <LinearLayout
+            android:id="@+id/pill_balance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_pill_outlined"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="Coins"
+                android:src="@drawable/ic_coin"
+                app:tint="@color/civicx_secondary" />
+
+            <TextView
+                android:id="@+id/tv_map_balance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1,840"
+                android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                android:textColor="@color/civicx_on_surface" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/btn_open_report"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_error"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="6dp"
+            android:paddingBottom="6dp">
+
+            <ImageView
+                android:layout_width="15dp"
+                android:layout_height="15dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="Report"
+                android:src="@drawable/ic_warning"
+                app:tint="@color/civicx_on_error_container" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Report"
+                android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+                android:textColor="@color/civicx_on_error_container" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/civicx_outline_variant" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_md">
+
+            <!-- Category Filter Chips (FR-3.6) -->
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/chip_all"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_icon_primary"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="All"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_primary" />
+
+                    <TextView
+                        android:id="@+id/chip_bins"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_pill_outlined"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="CivicBins"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/chip_events"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_pill_outlined"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="Cleanup Events"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/chip_dumping"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_outlined"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="6dp"
+                        android:text="Reported Sites"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+                </LinearLayout>
+            </HorizontalScrollView>
+
+            <!-- Interactive Vector Map Canvas -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_surface">
+
+                <com.civicx.app.ui.CivicMapCanvasView
+                    android:id="@+id/civic_map_canvas"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/tv_gps_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:layout_margin="10dp"
+                    android:background="@drawable/bg_pill_outlined"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:text="Oak Park • GPS Active"
+                    android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                    android:textColor="@color/civicx_on_surface" />
+            </FrameLayout>
+
+            <!-- Report Illegal Dumping Sheet (FR-3.4, FR-3.5) -->
+            <LinearLayout
+                android:id="@+id/report_sheet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="@dimen/gutter_md"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Report Illegal Dumping"
+                        android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                        android:textColor="@color/civicx_error" />
+
+                    <TextView
+                        android:id="@+id/btn_cancel_report"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="4dp"
+                        android:text="Cancel"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/et_dumping_location"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_input_box"
+                    android:hint="Location label (e.g. Pine St Alley)"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:text="Pine St Alley"
+                    android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                    android:textColor="@color/civicx_on_surface" />
+
+                <EditText
+                    android:id="@+id/et_dumping_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_input_box"
+                    android:gravity="top|start"
+                    android:hint="Describe waste pile or hazard..."
+                    android:padding="10dp"
+                    android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                    android:textColor="@color/civicx_on_surface" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_attach_dumping_photo"
+                        style="@style/Widget.CivicX.Button.Outlined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="10dp"
+                        android:minHeight="40dp"
+                        android:text="Attach Photo" />
+
+                    <TextView
+                        android:id="@+id/tv_dumping_photo_status"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="GPS: 37.7749, -122.4194 • Admin Queue"
+                        android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_submit_dumping"
+                    style="@style/Widget.CivicX.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Submit Report with Photo"
+                    app:backgroundTint="@color/civicx_error" />
+            </LinearLayout>
+
+            <!-- Map Results List -->
+            <LinearLayout
+                android:id="@+id/map_results_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

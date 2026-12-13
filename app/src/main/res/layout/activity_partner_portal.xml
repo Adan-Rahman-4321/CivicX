@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/civicx_surface"
+    android:orientation="vertical">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/civicx_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gutter_md"
+        android:paddingEnd="@dimen/gutter_md"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_pill_outlined"
+            android:contentDescription="Back"
+            android:padding="8dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/civicx_on_surface" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Partner &amp; Sponsor Portal"
+                android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                android:textColor="@color/civicx_on_surface" />
+
+            <TextView
+                android:id="@+id/tv_partner_org"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Metro Transit CSR • PTR-019"
+                android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                android:textColor="@color/civicx_on_surface_variant" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_open_sponsor_form"
+            style="@style/Widget.CivicX.Button.Secondary"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:minHeight="38dp"
+            android:text="+ Challenge" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/civicx_outline_variant" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_md">
+
+            <!-- Top CSR KPIs -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_surface"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Active Challenges"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/tv_partner_challenges_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="4"
+                        android:textAppearance="@style/TextAppearance.CivicX.HeadlineMd"
+                        android:textColor="@color/civicx_on_surface" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_card_surface"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Rewards Stock"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/tv_partner_stock_count"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="174"
+                        android:textAppearance="@style/TextAppearance.CivicX.HeadlineMd"
+                        android:textColor="@color/civicx_secondary" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Inline Create Sponsored Challenge Drawer -->
+            <LinearLayout
+                android:id="@+id/sponsor_form_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:background="@drawable/bg_category_selected"
+                android:orientation="vertical"
+                android:padding="@dimen/gutter_md"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Create Sponsored Challenge"
+                        android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/btn_close_sponsor_form"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Close"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/et_sponsor_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="@drawable/bg_input_box"
+                    android:hint="Challenge Title (e.g. Zero-Waste Commute Week)"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                    android:textColor="@color/civicx_on_surface" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:orientation="horizontal">
+
+                    <Spinner
+                        android:id="@+id/spinner_sponsor_scope"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input_box"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp" />
+
+                    <EditText
+                        android:id="@+id/et_sponsor_bonus"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input_box"
+                        android:hint="Bonus Coins"
+                        android:inputType="number"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="250"
+                        android:textAppearance="@style/TextAppearance.CivicX.MonoMd"
+                        android:textColor="@color/civicx_on_surface" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_publish_challenge"
+                    style="@style/Widget.CivicX.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Publish Challenge" />
+            </LinearLayout>
+
+            <!-- Tabs: CSR Challenges | Reward Inventory | Impact Post -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:background="@drawable/bg_segmented_track"
+                android:orientation="horizontal"
+                android:padding="4dp">
+
+                <TextView
+                    android:id="@+id/ptab_challenges"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_segmented_active"
+                    android:gravity="center"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:text="Challenges"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_on_surface" />
+
+                <TextView
+                    android:id="@+id/ptab_inventory"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:text="Rewards"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_on_surface_variant" />
+
+                <TextView
+                    android:id="@+id/ptab_impact_post"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:paddingTop="8dp"
+                    android:paddingBottom="8dp"
+                    android:text="Impact Post"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_on_surface_variant" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/pview_challenges"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:id="@+id/pview_inventory"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/pview_impact_post"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_hero"
+                android:orientation="vertical"
+                android:padding="@dimen/gutter_lg"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="CIVICX IMPACT POST • Q4 2026"
+                    android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                    android:textColor="@color/civicx_hero_subtext" />
+
+                <TextView
+                    android:id="@+id/tv_partner_impact_headline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="Verified Recycling Actions Sponsored"
+                    android:textAppearance="@style/TextAppearance.CivicX.HeadlineLg"
+                    android:textColor="@color/civicx_hero_on_bg" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/gutter_md"
+                    android:text="Metro Transit CSR funded commuter passes and diverted PET plastic across Oak Park."
+                    android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                    android:textColor="@color/civicx_hero_subtext" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_share_partner_impact"
+                    style="@style/Widget.CivicX.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Open in Social Sharing Studio" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

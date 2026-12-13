@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark Palette (from civicx_design_system.md & *_dark Stitch screens) -->
+    <color name="civicx_success">#ADCEBE</color>
+    <color name="civicx_on_success">#19362B</color>
+    <color name="civicx_success_container">#146C43</color>
+    <color name="civicx_on_success_container">#D1F2E1</color>
+
+    <color name="civicx_warning">#FBBF24</color>
+    <color name="civicx_on_warning">#451A03</color>
+    <color name="civicx_warning_container">#78350F</color>
+    <color name="civicx_on_warning_container">#FEF3C7</color>
+
+    <color name="civicx_primary">#ADCEBE</color>
+    <color name="civicx_on_primary">#19362B</color>
+    <color name="civicx_primary_container">#2D4A3E</color>
+    <color name="civicx_on_primary_container">#D7F8E7</color>
+
+    <color name="civicx_secondary">#FFB59D</color>
+    <color name="civicx_on_secondary">#5D1800</color>
+    <color name="civicx_secondary_container">#832600</color>
+    <color name="civicx_on_secondary_container">#FFDBD0</color>
+
+    <color name="civicx_tertiary">#ECBBB7</color>
+    <color name="civicx_on_tertiary">#472826</color>
+    <color name="civicx_tertiary_container">#5E3B39</color>
+    <color name="civicx_on_tertiary_container">#FFDAD7</color>
+
+    <color name="civicx_error">#FFB4AB</color>
+    <color name="civicx_on_error">#690005</color>
+    <color name="civicx_error_container">#93000A</color>
+    <color name="civicx_on_error_container">#FFDAD6</color>
+
+    <color name="civicx_background">#121413</color>
+    <color name="civicx_on_background">#E2E3E1</color>
+    <color name="civicx_surface">#121413</color>
+    <color name="civicx_surface_dim">#121413</color>
+    <color name="civicx_surface_bright">#383A38</color>
+    <color name="civicx_surface_container_lowest">#0D0F0E</color>
+    <color name="civicx_surface_container_low">#1A1C1B</color>
+    <color name="civicx_surface_container">#1E201F</color>
+    <color name="civicx_surface_container_high">#282A29</color>
+    <color name="civicx_surface_container_highest">#333534</color>
+    <color name="civicx_on_surface">#E2E3E1</color>
+    <color name="civicx_surface_variant">#424844</color>
+    <color name="civicx_on_surface_variant">#C1C8C3</color>
+    <color name="civicx_outline">#8B928E</color>
+    <color name="civicx_outline_variant">#424844</color>
+    <color name="civicx_inverse_surface">#E2E3E1</color>
+    <color name="civicx_inverse_on_surface">#2F3130</color>
+    <color name="civicx_inverse_primary">#476558</color>
+
+    <!-- Hero card dark mode matches citizen_home_dark -->
+    <color name="civicx_hero_bg">#2D4A3E</color>
+    <color name="civicx_hero_on_bg">#D7F8E7</color>
+    <color name="civicx_hero_subtext">#D7F8E7</color>
+    <color name="civicx_hero_chip_bg">#1A1C1B</color>
+    <color name="civicx_hero_divider">#26D7F8E7</color>
+    <color name="civicx_highlight_row">#4D424844</color>
+    <color name="civicx_map_bg">#1A211D</color>
+    <color name="civicx_map_park">#1F3529</color>
+    <color name="civicx_map_road">#2C312E</color>
+    <color name="civicx_map_water">#173038</color>
+</resources>

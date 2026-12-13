@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/civicx_surface"
+    android:orientation="vertical">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/civicx_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gutter_md"
+        android:paddingEnd="@dimen/gutter_md"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="Back"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/civicx_on_surface" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Back"
+                android:textAppearance="@style/TextAppearance.CivicX.LabelLg"
+                android:textColor="@color/civicx_on_surface" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Verification States"
+            android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+            android:textColor="@color/civicx_on_surface" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="FR-4.4"
+            android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+            android:textColor="@color/civicx_on_surface_variant" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/civicx_outline_variant" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="@dimen/gutter_md">
+
+        <!-- 4-State Segmented Tabs -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/gutter_lg"
+            android:background="@drawable/bg_segmented_track"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/stab_empty"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:background="@drawable/bg_segmented_active"
+                android:gravity="center"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="Empty"
+                android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                android:textColor="@color/civicx_on_surface" />
+
+            <TextView
+                android:id="@+id/stab_loading"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="Loading"
+                android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                android:textColor="@color/civicx_on_surface_variant" />
+
+            <TextView
+                android:id="@+id/stab_error"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="Error"
+                android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                android:textColor="@color/civicx_on_surface_variant" />
+
+            <TextView
+                android:id="@+id/stab_flagged"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:text="Flagged"
+                android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                android:textColor="@color/civicx_on_surface_variant" />
+        </LinearLayout>
+
+        <!-- 1. Empty Panel -->
+        <LinearLayout
+            android:id="@+id/spanel_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_surface"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_xl">
+
+            <FrameLayout
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_pill_outlined">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Scanner"
+                    android:src="@drawable/ic_qr_scanner"
+                    app:tint="@color/civicx_on_surface_variant" />
+            </FrameLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="No active waste scan"
+                android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                android:textColor="@color/civicx_on_surface" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:gravity="center"
+                android:text="Capture a waste item photo or select a category first, then scan a nearby CivicBin QR or NFC tag."
+                android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                android:textColor="@color/civicx_on_surface_variant" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_start_scan"
+                style="@style/Widget.CivicX.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Start Waste Scan" />
+        </LinearLayout>
+
+        <!-- 2. Loading Panel -->
+        <LinearLayout
+            android:id="@+id/spanel_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_surface"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_xl"
+            android:visibility="gone">
+
+            <ProgressBar
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginBottom="12dp"
+                android:indeterminateTint="@color/civicx_primary" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="Verifying bin &amp; GPS..."
+                android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                android:textColor="@color/civicx_on_surface" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="Checking proximity to CivicBin, cooldown window, and daily reward cap."
+                android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                android:textColor="@color/civicx_on_surface_variant" />
+        </LinearLayout>
+
+        <!-- 3. Error Panel -->
+        <LinearLayout
+            android:id="@+id/spanel_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_badge_error"
+                android:backgroundTint="@color/civicx_error_container"
+                android:orientation="vertical"
+                android:padding="@dimen/gutter_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_marginEnd="8dp"
+                        android:contentDescription="Error"
+                        android:src="@drawable/ic_warning"
+                        app:tint="@color/civicx_on_error_container" />
+
+                    <TextView
+                        android:id="@+id/tv_error_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Outside bin proximity"
+                        android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                        android:textColor="@color/civicx_on_error_container" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_error_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:text="You are 68 m from Oak Park Bin #14. Move within 15 m of the bin to verify your deposit."
+                    android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                    android:textColor="@color/civicx_on_error_container" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_view_bin_map"
+                    style="@style/Widget.CivicX.Button.Primary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="View Bin on CivicMap"
+                    app:backgroundTint="@color/civicx_error" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:background="@drawable/bg_badge_warning"
+                android:backgroundTint="@color/civicx_warning_container"
+                android:orientation="horizontal"
+                android:padding="@dimen/gutter_md">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Cooldown"
+                    android:src="@drawable/ic_timer"
+                    app:tint="@color/civicx_on_warning_container" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cooldown rule (15m window)"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelLg"
+                        android:textColor="@color/civicx_on_warning_container" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Repeat deposits at the same bin require a 15-minute cooldown (FR-4.3)."
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_warning_container" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_low"
+                android:orientation="horizontal"
+                android:padding="@dimen/gutter_md">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Cap"
+                    android:src="@drawable/ic_block"
+                    app:tint="@color/civicx_on_surface_variant" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Daily reward cap (10 / day)"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelLg"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="You can still recycle, and CivicCoin rewards reset tomorrow at 00:00 (FR-4.6)."
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 4. Flagged Panel -->
+        <LinearLayout
+            android:id="@+id/spanel_flagged"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card_surface"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_lg"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="10dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/bg_badge_warning">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Policy"
+                        android:src="@drawable/ic_policy"
+                        app:tint="@color/civicx_on_warning_container" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Held for moderator review"
+                        android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/tv_flagged_event_id"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Event ID • EV-90412"
+                        android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_flagged_reason_desc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:text="An unusual location or frequency pattern was detected. Your deposit has been routed to the Admin Panel rather than auto-approved. You will be notified once reviewed."
+                android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                android:textColor="@color/civicx_on_surface_variant" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_return_home"
+                style="@style/Widget.CivicX.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Return to Home" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Dashboard / Main Modules screen — uses GridLayout as the root content
+    to satisfy the "demonstrate GridLayout" requirement.
+    Each cell is a CardView with an icon + label.
+-->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/civicx_surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="32dp">
+
+        <!-- Header row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/ic_recycling"
+                app:tint="@color/civicx_primary" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textAppearance="@style/TextAppearance.CivicX.TitleLg"
+                android:textColor="@color/civicx_on_surface" />
+        </LinearLayout>
+
+        <!-- Welcome text -->
+        <TextView
+            android:id="@+id/tv_dash_welcome"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
+            android:text="@string/dash_welcome_generic"
+            android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+            android:textColor="@color/civicx_on_surface_variant" />
+
+        <!-- Section label -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:text="@string/dash_section_modules"
+            android:textAppearance="@style/TextAppearance.CivicX.LabelLg"
+            android:textColor="@color/civicx_on_surface" />
+
+        <!--
+            GridLayout — 2 columns, variable rows
+            Each row holds exactly 2 module cards.
+            This is the main GridLayout demonstration block.
+        -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:rowCount="4"
+            android:useDefaultMargins="false">
+
+            <!-- Row 1, Col 1 — Scan Waste -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_dash_scan"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/civicx_surface_container"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_icon_primary">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/module_scan"
+                            android:src="@drawable/ic_camera"
+                            app:tint="@color/civicx_on_primary" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/module_scan"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/module_scan_desc"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Row 1, Col 2 — CivicMap -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_dash_map"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="8dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/civicx_surface_container"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_badge_success">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/module_map"
+                            android:src="@drawable/ic_map_pin"
+                            app:tint="@color/civicx_on_success" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/module_map"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/module_map_desc"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Row 2, Col 1 — Wallet -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_dash_wallet"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/civicx_surface_container"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_badge_warning">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/module_wallet"
+                            android:src="@drawable/ic_wallet"
+                            app:tint="@color/civicx_on_warning" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/module_wallet"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/module_wallet_desc"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Row 2, Col 2 — Leaderboards -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_dash_leaderboard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="8dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/civicx_surface_container"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_badge_secondary">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/module_leaderboard"
+                            android:src="@drawable/ic_trophy"
+                            app:tint="@color/civicx_on_secondary" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/module_leaderboard"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/module_leaderboard_desc"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Row 3, Col 1 — Profile -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_dash_profile"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/civicx_surface_container"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_icon_primary">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/module_profile"
+                            android:src="@drawable/ic_person"
+                            app:tint="@color/civicx_on_primary" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/module_profile"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/module_profile_desc"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Row 3, Col 2 — Rewards -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_dash_rewards"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="8dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/civicx_surface_container"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_badge_success">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/module_rewards"
+                            android:src="@drawable/ic_gift"
+                            app:tint="@color/civicx_on_success" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/module_rewards"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/module_rewards_desc"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Row 4, Col 1 — Challenges -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_dash_challenges"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/civicx_surface_container"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_badge_warning">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/module_challenges"
+                            android:src="@drawable/ic_flame"
+                            app:tint="@color/civicx_on_warning" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/module_challenges"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/module_challenges_desc"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Row 4, Col 2 — Bin Verify / Admin -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/card_dash_admin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="8dp"
+                android:layout_marginBottom="12dp"
+                app:cardBackgroundColor="@color/civicx_surface_container"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@drawable/bg_badge_error">
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="@string/module_bin_verify"
+                            android:src="@drawable/ic_qr_scanner"
+                            app:tint="@color/civicx_on_error" />
+                    </FrameLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="@string/module_bin_verify"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/module_bin_verify_desc"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </GridLayout>
+
+        <!-- Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="16dp"
+            android:background="@color/civicx_outline_variant" />
+
+        <!-- Open full home link -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_dash_open_home"
+            style="@style/Widget.CivicX.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_dash_open_home" />
+
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,26 @@
+# Android generated files
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+
+# Gradle wrapper
+gradle/wrapper/gradle-wrapper.jar
+
+# Log files
+*.log
+
+# Keystore files (never commit these)
+*.jks
+*.keystore
+
+# Google services (if applicable)
+google-services.json

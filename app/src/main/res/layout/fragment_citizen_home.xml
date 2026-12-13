@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/civicx_surface"
+    android:orientation="vertical">
+
+    <!-- Sticky App Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/civicx_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gutter_md"
+        android:paddingEnd="@dimen/gutter_md"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <FrameLayout
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_icon_primary">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center"
+                android:contentDescription="CivicX"
+                android:src="@drawable/ic_recycling"
+                app:tint="@color/civicx_on_primary" />
+        </FrameLayout>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="CivicX"
+            android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+            android:textColor="@color/civicx_on_surface" />
+
+        <!-- Coin Balance Pill -->
+        <LinearLayout
+            android:id="@+id/pill_balance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_pill_outlined"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="5dp"
+            android:paddingBottom="5dp">
+
+            <ImageView
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="Coins"
+                android:src="@drawable/ic_coin"
+                app:tint="@color/civicx_secondary" />
+
+            <TextView
+                android:id="@+id/tv_header_balance"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1,840"
+                android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                android:textColor="@color/civicx_on_surface" />
+        </LinearLayout>
+
+        <!-- Notification Bell with Numeric Badge -->
+        <FrameLayout
+            android:id="@+id/btn_notifications"
+            android:layout_width="40dp"
+            android:layout_height="40dp">
+
+            <FrameLayout
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:background="@drawable/bg_pill_outlined">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="Notifications"
+                    android:src="@drawable/ic_bell"
+                    app:tint="@color/civicx_on_surface" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_notif_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="16dp"
+                android:layout_gravity="top|end"
+                android:background="@drawable/bg_badge_secondary"
+                android:gravity="center"
+                android:minWidth="16dp"
+                android:paddingStart="4dp"
+                android:paddingEnd="4dp"
+                android:text="3"
+                android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+                android:textColor="@color/civicx_on_secondary" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/civicx_outline_variant" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_md">
+
+            <!-- Notification Drawer (Progressive Disclosure) -->
+            <LinearLayout
+                android:id="@+id/notif_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="@dimen/gutter_md"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Notifications"
+                        android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/btn_dismiss_notifs"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:padding="4dp"
+                        android:text="Mark Read"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+                        android:textColor="@color/civicx_secondary" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/notif_list_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- Hero Status Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:background="@drawable/bg_card_hero"
+                android:orientation="vertical"
+                android:padding="@dimen/gutter_lg">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/bg_avatar_ring">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="Citizen avatar"
+                            android:src="@drawable/ic_person"
+                            app:tint="@color/civicx_primary" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_greeting"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Good morning, Adan"
+                            android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                            android:textColor="@color/civicx_hero_subtext" />
+
+                        <TextView
+                            android:id="@+id/tv_tier_headline"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Gold Tier Citizen"
+                            android:textAppearance="@style/TextAppearance.CivicX.HeadlineMd"
+                            android:textColor="@color/civicx_hero_on_bg" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_outlined"
+                        android:backgroundTint="@color/civicx_hero_chip_bg"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginEnd="4dp"
+                            android:contentDescription="Streak"
+                            android:src="@drawable/ic_flame"
+                            app:tint="@color/civicx_hero_subtext" />
+
+                        <TextView
+                            android:id="@+id/tv_streak_pill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="14d streak"
+                            android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                            android:textColor="@color/civicx_hero_subtext" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@color/civicx_hero_divider" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="CivicScore"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                            android:textColor="@color/civicx_hero_subtext" />
+
+                        <TextView
+                            android:id="@+id/tv_hero_score"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="6,420"
+                            android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                            android:textColor="@color/civicx_hero_on_bg" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_hero_area_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Oak Park"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                            android:textColor="@color/civicx_hero_subtext" />
+
+                        <TextView
+                            android:id="@+id/tv_hero_rank"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="#4"
+                            android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                            android:textColor="@color/civicx_hero_on_bg" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Daily cap"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                            android:textColor="@color/civicx_hero_subtext" />
+
+                        <TextView
+                            android:id="@+id/tv_hero_daily_cap"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="4 / 10"
+                            android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                            android:textColor="@color/civicx_hero_on_bg" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Primary Action Pair -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_lg"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_home_scan"
+                    style="@style/Widget.CivicX.Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Scan Waste"
+                    app:icon="@drawable/ic_camera"
+                    app:iconTint="@color/civicx_on_secondary" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_home_verify_bin"
+                    style="@style/Widget.CivicX.Button.Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="Verify Bin"
+                    app:icon="@drawable/ic_qr_scanner"
+                    app:iconTint="@color/civicx_primary" />
+            </LinearLayout>
+
+            <!-- Active Challenge Progress -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Active challenge"
+                    android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                    android:textColor="@color/civicx_on_surface" />
+
+                <TextView
+                    android:id="@+id/btn_view_all_challenges"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:text="View all"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_secondary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/card_active_challenge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_lg"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical"
+                android:padding="@dimen/gutter_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_ch_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Oak Park Plastic-Free Week"
+                            android:textAppearance="@style/TextAppearance.CivicX.TitleMd"
+                            android:textColor="@color/civicx_on_surface" />
+
+                        <TextView
+                            android:id="@+id/tv_ch_subtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Recycle 15 PET items • Ends in 3 days"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                            android:textColor="@color/civicx_on_surface_variant" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_ch_bonus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+150 Coins"
+                        android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                        android:textColor="@color/civicx_secondary" />
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/pb_ch_progress"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="8dp"
+                    android:max="100"
+                    android:progress="73"
+                    android:progressDrawable="@drawable/progress_civicx" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_ch_count"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="11 / 15 verified"
+                        android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+
+                    <TextView
+                        android:id="@+id/tv_ch_percent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="73% complete"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Nearest CivicBin -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Nearest CivicBin"
+                    android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                    android:textColor="@color/civicx_on_surface" />
+
+                <TextView
+                    android:id="@+id/btn_open_map"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:text="Open CivicMap"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_secondary" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/card_nearest_bin"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_lg"
+                android:background="@drawable/bg_card_low"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/gutter_md">
+
+                <FrameLayout
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/bg_segmented_track"
+                    android:backgroundTint="@color/civicx_surface_variant">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Bin"
+                        android:src="@drawable/ic_bin"
+                        app:tint="@color/civicx_primary" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_nearest_bin_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Oak Park Smart Bin #14"
+                        android:textAppearance="@style/TextAppearance.CivicX.TitleMd"
+                        android:textColor="@color/civicx_on_surface" />
+
+                    <TextView
+                        android:id="@+id/tv_nearest_bin_meta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="120 m • Plastic, Metal, Glass"
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_surface_variant" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="Open map"
+                    android:src="@drawable/ic_chevron_right"
+                    app:tint="@color/civicx_on_surface_variant" />
+            </LinearLayout>
+
+            <!-- Recent Verified Actions -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:text="Recent verified actions"
+                android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                android:textColor="@color/civicx_on_surface" />
+
+            <LinearLayout
+                android:id="@+id/recent_actions_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

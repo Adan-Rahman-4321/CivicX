@@ -1,0 +1,433 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/civicx_surface"
+    android:orientation="vertical">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/civicx_surface"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/gutter_md"
+        android:paddingEnd="@dimen/gutter_md"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="Back"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="@color/civicx_on_surface" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Back"
+                android:textAppearance="@style/TextAppearance.CivicX.LabelLg"
+                android:textColor="@color/civicx_on_surface" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Bin Verification"
+            android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+            android:textColor="@color/civicx_on_surface" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Step 2/2"
+            android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+            android:textColor="@color/civicx_on_surface_variant" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/civicx_outline_variant" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/gutter_md">
+
+            <!-- QR / NFC Target Card -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:background="@drawable/bg_card_surface"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:padding="@dimen/gutter_lg">
+
+                <LinearLayout
+                    android:layout_width="164dp"
+                    android:layout_height="164dp"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_dashed_target"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <ImageView
+                        android:id="@+id/iv_bin_qr"
+                        android:layout_width="104dp"
+                        android:layout_height="104dp"
+                        android:contentDescription="Bin QR" />
+
+                    <TextView
+                        android:id="@+id/tv_bin_code"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="BIN-OAK-014"
+                        android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                        android:textColor="@color/civicx_primary" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_bin_name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Oak Park Smart Bin #14"
+                    android:textAppearance="@style/TextAppearance.CivicX.HeadlineSm"
+                    android:textColor="@color/civicx_on_surface" />
+
+                <TextView
+                    android:id="@+id/tv_bin_subtitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:text="Scan bin QR code or tap NFC tag to verify Plastic deposit."
+                    android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                    android:textColor="@color/civicx_on_surface_variant" />
+
+                <!-- Bin Picker & Verification Simulator Controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <Spinner
+                        android:id="@+id/spinner_bins"
+                        android:layout_width="0dp"
+                        android:layout_height="42dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/bg_input_box"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_scan_qr_camera"
+                        style="@style/Widget.CivicX.Button.Outlined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="42dp"
+                        android:minHeight="42dp"
+                        android:text="QR Code" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Anti-Fraud & Proximity Checks -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:background="@drawable/bg_card_surface"
+                android:orientation="vertical">
+
+                <!-- Proximity Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/gutter_md">
+
+                    <ImageView
+                        android:id="@+id/iv_check_gps"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="GPS"
+                        android:src="@drawable/ic_location"
+                        app:tint="@color/civicx_success" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="GPS proximity check"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                            android:textColor="@color/civicx_on_surface" />
+
+                        <TextView
+                            android:id="@+id/tv_gps_detail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Within 15 m radius (4.2 m)"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                            android:textColor="@color/civicx_on_surface_variant" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/badge_gps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_success"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:text="Passed"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+                        android:textColor="@color/civicx_on_success_container" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/civicx_outline_variant" />
+
+                <!-- Cooldown Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/gutter_md">
+
+                    <ImageView
+                        android:id="@+id/iv_check_cooldown"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="Cooldown"
+                        android:src="@drawable/ic_timer"
+                        app:tint="@color/civicx_success" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Bin cooldown check"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                            android:textColor="@color/civicx_on_surface" />
+
+                        <TextView
+                            android:id="@+id/tv_cooldown_detail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="No repeat submission in 15m"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                            android:textColor="@color/civicx_on_surface_variant" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/badge_cooldown"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_success"
+                        android:paddingStart="10dp"
+                        android:paddingEnd="10dp"
+                        android:paddingTop="3dp"
+                        android:paddingBottom="3dp"
+                        android:text="Ready"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+                        android:textColor="@color/civicx_on_success_container" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="@color/civicx_outline_variant" />
+
+                <!-- Daily Cap Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/gutter_md">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_marginEnd="10dp"
+                        android:contentDescription="Daily cap"
+                        android:src="@drawable/ic_shield"
+                        app:tint="@color/civicx_primary" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Daily reward cap"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodyMd"
+                            android:textColor="@color/civicx_on_surface" />
+
+                        <TextView
+                            android:id="@+id/tv_cap_detail"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="4 of 10 actions used today"
+                            android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                            android:textColor="@color/civicx_on_surface_variant" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_cap_left"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="6 left"
+                        android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+                        android:textColor="@color/civicx_on_surface" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- GPS / Spoof Test Strip for Verification Engine testing -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Location mode:"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+                    android:textColor="@color/civicx_on_surface_variant" />
+
+                <Spinner
+                    android:id="@+id/spinner_gps_mode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_pill_outlined"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp" />
+
+                <TextView
+                    android:id="@+id/btn_view_states"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="States"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelSm"
+                    android:textColor="@color/civicx_secondary" />
+            </LinearLayout>
+
+            <!-- Verification Success Banner -->
+            <LinearLayout
+                android:id="@+id/verify_success_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/gutter_md"
+                android:background="@drawable/bg_badge_success"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/gutter_md"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="Verified"
+                    android:src="@drawable/ic_check_circle"
+                    app:tint="@color/civicx_on_success_container" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Deposit verified!"
+                        android:textAppearance="@style/TextAppearance.CivicX.LabelLg"
+                        android:textColor="@color/civicx_on_success_container" />
+
+                    <TextView
+                        android:id="@+id/tv_verify_success_msg"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="+15 CivicCoins credited to your wallet."
+                        android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                        android:textColor="@color/civicx_on_success_container" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/btn_view_wallet"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:padding="4dp"
+                    android:text="View Wallet"
+                    android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+                    android:textColor="@color/civicx_on_success_container" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_confirm_deposit"
+                style="@style/Widget.CivicX.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Confirm QR / NFC Deposit (+15 Coins)"
+                app:icon="@drawable/ic_nfc"
+                app:iconTint="@color/civicx_on_primary" />
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

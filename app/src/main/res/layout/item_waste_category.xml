@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_input_box"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/iv_cat_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_marginBottom="4dp"
+        android:contentDescription="Waste category"
+        android:src="@drawable/ic_bottle" />
+
+    <TextView
+        android:id="@+id/tv_cat_name"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Plastic"
+        android:textAppearance="@style/TextAppearance.CivicX.LabelMd"
+        android:textColor="@color/civicx_on_surface" />
+
+    <TextView
+        android:id="@+id/tv_cat_coins"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="+15"
+        android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+        android:textColor="@color/civicx_secondary" />
+</LinearLayout>

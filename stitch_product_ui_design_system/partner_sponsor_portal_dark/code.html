@@ -1,0 +1,343 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Partner &amp; Sponsor Portal — CivicX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3622',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'tier-silver': '#64748B',
+        'tier-gold': '#B45309',
+        'tier-diamond': '#0F766E',
+        'light-primary': '#163328',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4A3E',
+        'light-on-primary-container': '#D7F8E7',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD0',
+        'light-on-secondary-container': '#5D1800',
+        'light-tertiary': '#452524',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD7',
+        'light-on-tertiary-container': '#2F1312',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F7',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#F9F9F7',
+        'light-surface-dim': '#DADAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EEEEEC',
+        'light-surface-container-high': '#E8E8E6',
+        'light-surface-container-highest': '#E2E3E1',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DDE4DF',
+        'light-on-surface-variant': '#424844',
+        'light-outline': '#6E7470',
+        'light-outline-variant': '#C1C8C3',
+        'light-inverse-surface': '#2F3130',
+        'light-inverse-on-surface': '#F1F1EF',
+        'light-inverse-primary': '#ADCEBE',
+        'dark-primary': '#ADCEBE',
+        'dark-on-primary': '#19362B',
+        'dark-primary-container': '#2D4A3E',
+        'dark-on-primary-container': '#D7F8E7',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#832600',
+        'dark-on-secondary-container': '#FFDBD0',
+        'dark-tertiary': '#ECBBB7',
+        'dark-on-tertiary': '#472826',
+        'dark-tertiary-container': '#5E3B39',
+        'dark-on-tertiary-container': '#FFDAD7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121413',
+        'dark-on-background': '#E2E3E1',
+        'dark-surface': '#121413',
+        'dark-surface-dim': '#121413',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0D0F0E',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#1E201F',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E1',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C1C8C3',
+        'dark-outline': '#8B928E',
+        'dark-outline-variant': '#424844',
+        'dark-inverse-surface': '#E2E3E1',
+        'dark-inverse-on-surface': '#2F3130',
+        'dark-inverse-primary': '#476558',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Desktop Sidebar -->
+    <aside class="w-60 shrink-0 min-h-[1024px] bg-dark-surface-container-low border-r border-dark-outline-variant p-gutter-md flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-2">
+          <div class="w-8 h-8 rounded-DEFAULT bg-dark-primary text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">recycling</span>
+          </div>
+          <div>
+            <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">CivicX Partner</span>
+          </div>
+        </div>
+
+        <nav aria-label="Partner portal sections" class="flex flex-col gap-1">
+          <button type="button" onclick="switchPartnerView(&#39;overview&#39;)" class="partner-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-dark-primary text-dark-on-primary font-body text-label-lg text-left" data-view="overview">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">campaign</span>
+            <span>CSR Challenges</span>
+          </button>
+          <button type="button" onclick="switchPartnerView(&#39;rewards&#39;)" class="partner-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container font-body text-label-lg text-left" data-view="rewards">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">redeem</span>
+            <span>Reward Inventory</span>
+          </button>
+          <button type="button" onclick="switchPartnerView(&#39;impact&#39;)" class="partner-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container font-body text-label-lg text-left" data-view="impact">
+            <span class="material-symbols-outlined text-[19px]" aria-hidden="true">share</span>
+            <span>Impact Post</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-3 rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant">
+        <p class="font-body text-label-md text-dark-on-surface" data-design-text-token="label-md">Metro Transit CSR</p>
+        <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Partner ID • PTR-019</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-dark-surface border-b border-dark-outline-variant px-gutter-lg py-gutter-md flex items-center justify-between">
+        <div>
+          <h1 class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Partner &amp; Sponsor Portal</h1>
+          <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Fund community challenges, manage marketplace vouchers, and track verified CSR impact.</p>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;sponsor-form&#39;).hidden = false" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-dark-secondary text-dark-on-secondary font-body text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          Sponsor Challenge
+        </button>
+      </header>
+
+      <main class="p-gutter-lg flex flex-col gap-gutter-lg max-w-[1280px]">
+
+        <!-- Top CSR KPI Row -->
+        <section class="grid grid-cols-4 gap-gutter-md">
+          <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Sponsored Actions</span>
+            <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">4,920</span>
+            <span class="font-mono text-mono-sm text-dark-primary tabular-nums" data-design-text-token="mono-sm">+18% this month</span>
+          </article>
+          <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Active Challenges</span>
+            <span class="font-headline text-headline-lg text-dark-on-surface tabular-nums" data-design-text-token="headline-lg">3</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">City-wide &amp; Oak Park</span>
+          </article>
+          <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Vouchers Redeemed</span>
+            <span class="font-headline text-headline-lg text-dark-secondary tabular-nums" data-design-text-token="headline-lg">358</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">42 remaining</span>
+          </article>
+          <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-1">
+            <span class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Coin Pool Remaining</span>
+            <span class="font-headline text-headline-lg text-dark-primary tabular-nums" data-design-text-token="headline-lg">24,500</span>
+            <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Q4 CSR Allocation</span>
+          </article>
+        </section>
+
+        <!-- Sponsor New Challenge Inline Drawer (FR-8.1) -->
+        <section id="sponsor-form" hidden class="rounded-lg bg-dark-surface-container-lowest border-2 border-dark-primary p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Create Sponsored Challenge</h2>
+            <button type="button" onclick="document.getElementById(&#39;sponsor-form&#39;).hidden = true" class="font-body text-label-md text-dark-on-surface-variant">Close</button>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-dark-on-surface">Challenge Title</span>
+              <input type="text" placeholder="e.g. Zero-Waste Commute Week" class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3 py-2 font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-dark-on-surface">Scope</span>
+              <select class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3 py-2 font-body text-body-md">
+                <option>City-wide</option>
+                <option>Neighborhood</option>
+                <option>University</option>
+              </select>
+            </label>
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-md text-dark-on-surface">Bonus Reward (CivicCoins)</span>
+              <input type="number" value="250" class="rounded-md bg-dark-surface-container-lowest border border-dark-outline-variant px-3 py-2 font-mono text-mono-md">
+            </label>
+          </div>
+          <div class="flex justify-end">
+            <button type="button" onclick="document.getElementById(&#39;sponsor-form&#39;).hidden = true" class="px-gutter-lg py-2.5 rounded-md bg-dark-primary text-dark-on-primary font-body text-label-md">Publish Challenge</button>
+          </div>
+        </section>
+
+        <!-- View 1: Funded Challenges -->
+        <section id="pview-overview" class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+          <div class="lg:col-span-2 rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden">
+            <div class="px-gutter-md py-gutter-md border-b border-dark-outline-variant flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Funded CSR Challenges</h2>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Live participation</span>
+            </div>
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-dark-surface-container-low border-b border-dark-outline-variant">
+                <tr>
+                  <th class="px-gutter-md py-3 font-body text-label-md text-dark-on-surface-variant">Challenge</th>
+                  <th class="px-gutter-md py-3 font-body text-label-md text-dark-on-surface-variant">Scope</th>
+                  <th class="px-gutter-md py-3 font-body text-label-md text-dark-on-surface-variant">Participants</th>
+                  <th class="px-gutter-md py-3 font-body text-label-md text-dark-on-surface-variant text-right">Reward</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-dark-outline-variant">
+                <tr>
+                  <td class="px-gutter-md py-3 font-body text-title-md text-dark-on-surface">Green Canopy Tree Planting</td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-dark-on-surface-variant">City-wide</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-dark-on-surface tabular-nums">1,140</td>
+                  <td class="px-gutter-md py-3 text-right font-mono text-mono-md text-dark-secondary tabular-nums">+300 Coins</td>
+                </tr>
+                <tr>
+                  <td class="px-gutter-md py-3 font-body text-title-md text-dark-on-surface">Transit Hub Recycling Sprint</td>
+                  <td class="px-gutter-md py-3 font-body text-body-sm text-dark-on-surface-variant">Oak Park</td>
+                  <td class="px-gutter-md py-3 font-mono text-mono-sm text-dark-on-surface tabular-nums">648</td>
+                  <td class="px-gutter-md py-3 text-right font-mono text-mono-md text-dark-secondary tabular-nums">+150 Coins</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Sponsored Reward Card (FR-9.1, FR-9.4) -->
+          <aside class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBD-Wxoandg6LvVA4y_cZDF0QPuuID1lW8LDVD3TVRLJGBowl-5lc3ZSYmuO0N1tCUQ6vAuHv_zlnvpLqRM7XsXXXcDTG1Kz3a_JW7S7bIdKxnHMTB-yvl93IBHtcJoV0rX4gvJRcdTpqfUvWnSJ0g8arvboVGwjKOvh_JL7STXY1xr4_x-PITjAKhYTV3Ga0jCNAOjB8WAdfDmiN5ehiK3sS2-T4w4ybtzXooBjqmLUKPu4jaM2PQuh4DRw" alt="Zero-Waste Commuter Pass" class="w-full h-36 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Zero-Waste Commuter Pass</h2>
+                <span class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm">Live</span>
+              </div>
+              <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">450 CivicCoins • 42 of 400 vouchers remaining • Limit 2 per citizen/month</p>
+              <button type="button" onclick="switchPartnerView(&#39;rewards&#39;)" class="mt-gutter-xs w-full py-2 rounded-md bg-dark-surface-container-low border border-dark-outline-variant font-body text-label-md text-dark-on-surface">Manage Inventory</button>
+            </div>
+          </aside>
+        </section>
+
+        <!-- View 2: Reward Inventory -->
+        <section id="pview-rewards" hidden class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md">
+          <h2 class="font-headline text-headline-sm text-dark-on-surface mb-gutter-md" data-design-text-token="headline-sm">Marketplace Reward Inventory</h2>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Configure coin cost, availability window, and monthly redemption limits for Metro Transit CSR offers.</p>
+        </section>
+
+        <!-- View 3: Shareable Impact Post (FR-11.3) -->
+        <section id="pview-impact" hidden class="rounded-lg bg-dark-primary-container text-dark-on-primary-container p-gutter-lg max-w-lg flex flex-col gap-gutter-md">
+          <span class="font-mono text-mono-sm text-dark-on-primary-container">CIVICX IMPACT POST • Q4 2026</span>
+          <h2 class="font-headline text-headline-lg text-dark-on-primary-container">4,920 Verified Recycling Actions Sponsored</h2>
+          <p class="font-body text-body-md text-dark-on-primary-container">Metro Transit CSR funded 358 commuter passes and diverted 1.8 tons of PET plastic across Oak Park.</p>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    function switchPartnerView(view) {
+      document.querySelectorAll('.partner-nav').forEach(btn => {
+        const active = btn.dataset.view === view;
+        btn.className = active
+          ? 'partner-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-dark-primary text-dark-on-primary font-body text-label-lg text-left'
+          : 'partner-nav flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-dark-on-surface-variant hover:bg-dark-surface-container font-body text-label-lg text-left';
+      });
+      ['overview', 'rewards', 'impact'].forEach(v => {
+        document.getElementById('pview-' + v).hidden = v !== view;
+      });
+    }
+  </script>
+
+
+</body></html>

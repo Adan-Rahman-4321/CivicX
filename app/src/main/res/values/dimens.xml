@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 4dp / 8dp Spacing Grid -->
+    <dimen name="gutter_xs">4dp</dimen>
+    <dimen name="gutter_sm">8dp</dimen>
+    <dimen name="gutter_md">16dp</dimen>
+    <dimen name="gutter_lg">24dp</dimen>
+    <dimen name="gutter_xl">32dp</dimen>
+    <dimen name="section_gap">40dp</dimen>
+    <dimen name="page_margin">16dp</dimen>
+
+    <!-- Corner Radii -->
+    <dimen name="radius_sm">4dp</dimen>
+    <dimen name="radius_default">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="radius_full">999dp</dimen>
+
+    <dimen name="bottom_nav_height">68dp</dimen>
+    <dimen name="stroke_hairline">1dp</dimen>
+    <dimen name="stroke_selected">2dp</dimen>
+</resources>

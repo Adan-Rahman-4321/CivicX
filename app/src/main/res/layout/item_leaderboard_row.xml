@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/divider_line"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/civicx_outline_variant" />
+
+    <LinearLayout
+        android:id="@+id/row_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/gutter_md">
+
+        <TextView
+            android:id="@+id/tv_lb_rank"
+            android:layout_width="34dp"
+            android:layout_height="wrap_content"
+            android:text="#1"
+            android:textAppearance="@style/TextAppearance.CivicX.MonoMd"
+            android:textColor="@color/civicx_secondary" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_lb_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Maya Lin"
+                android:textAppearance="@style/TextAppearance.CivicX.TitleMd"
+                android:textColor="@color/civicx_on_surface" />
+
+            <TextView
+                android:id="@+id/tv_lb_meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Diamond Tier • 21d streak"
+                android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+                android:textColor="@color/civicx_on_surface_variant" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_lb_score"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="1,240"
+            android:textAppearance="@style/TextAppearance.CivicX.MonoMd"
+            android:textColor="@color/civicx_on_surface" />
+    </LinearLayout>
+</LinearLayout>

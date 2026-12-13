@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- App name -->
+    <string name="app_name">CivicX</string>
+
+    <!-- Bottom navigation labels -->
+    <string name="nav_home">Home</string>
+    <string name="nav_map">Map</string>
+    <string name="nav_scan">Scan</string>
+    <string name="nav_wallet">Wallet</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- ── Sign In screen ─────────────────────────────────────────────── -->
+    <string name="signin_tab_signin">Sign In</string>
+    <string name="signin_tab_register">Create Account</string>
+    <string name="signin_app_tagline">Turn verified civic action into CivicCoins, status, and local impact.</string>
+
+    <string name="signin_email_label">Email or phone number</string>
+    <string name="signin_email_hint">you@example.com or +1 555…</string>
+    <string name="signin_password_label">Password</string>
+    <string name="signin_password_hint">Enter password</string>
+    <string name="signin_forgot_password">Forgot password?</string>
+    <string name="signin_btn_submit">Sign In to CivicX</string>
+
+    <string name="register_name_label">Full name</string>
+    <string name="register_name_hint">Adan Rahman</string>
+    <string name="register_email_label">Email or mobile</string>
+    <string name="register_email_hint">adan.rahman@civicx.org</string>
+    <string name="register_area_label">Neighborhood / Campus</string>
+    <string name="register_area_hint">Oak Park District</string>
+    <string name="register_password_label">Password</string>
+    <string name="register_password_hint">Min 6 characters</string>
+    <string name="register_confirm_password_label">Confirm password</string>
+    <string name="register_confirm_password_hint">Re-enter password</string>
+    <string name="register_civicid_note">A unique CivicID (e.g. CX-2026-8419) is issued upon registration.</string>
+    <string name="register_btn_submit">Create CivicID Account</string>
+
+    <string name="signin_divider_text">or continue with</string>
+    <string name="signin_btn_google">Google</string>
+    <string name="signin_btn_apple">Apple ID</string>
+    <string name="signin_demo_label">Quick Demo Access</string>
+    <string name="signin_demo_citizen">Citizen</string>
+    <string name="signin_demo_admin">Admin</string>
+    <string name="signin_demo_partner">Partner</string>
+    <string name="signin_footer">Protected by JWT session security &amp; GPS deposit verification.</string>
+
+    <!-- Inline recovery box labels -->
+    <string name="recovery_box_title">Reset password</string>
+    <string name="recovery_box_close">Close</string>
+    <string name="recovery_box_desc">Enter your registered email and new password to recover access.</string>
+    <string name="recovery_email_hint">adan.rahman@civicx.org</string>
+    <string name="recovery_new_pass_hint">New password</string>
+    <string name="recovery_btn_reset">Reset</string>
+
+    <!-- ── Forgot Password screen ──────────────────────────────────────── -->
+    <string name="fp_title">Forgot Password?</string>
+    <string name="fp_subtitle">Enter your registered email address and we\'ll simulate sending a recovery link.</string>
+    <string name="btn_fp_send">Send Reset Link</string>
+    <string name="fp_back_to_signin">Back to Sign In</string>
+    <string name="fp_recovery_sent_msg">If that email is registered, a recovery link has been sent.</string>
+
+    <!-- ── Reset Password screen ───────────────────────────────────────── -->
+    <string name="rp_title">Set New Password</string>
+    <string name="rp_subtitle">Choose a strong password for your account.</string>
+    <string name="rp_password_hint">Must be at least 6 characters.</string>
+    <string name="btn_rp_submit">Reset Password</string>
+    <string name="rp_success_msg">Password updated! Please sign in with your new password.</string>
+    <string name="rp_error_msg">Could not update password. Please try again.</string>
+
+    <!-- ── Dashboard screen ────────────────────────────────────────────── -->
+    <string name="dash_welcome">Welcome back, %1$s!</string>
+    <string name="dash_welcome_generic">Welcome to CivicX</string>
+    <string name="dash_section_modules">Main Modules</string>
+    <string name="btn_dash_open_home">Open Home Feed</string>
+
+    <!-- Dashboard module cards -->
+    <string name="module_scan">Scan Waste</string>
+    <string name="module_scan_desc">Classify &amp; earn coins</string>
+    <string name="module_map">CivicMap</string>
+    <string name="module_map_desc">Find nearby bins</string>
+    <string name="module_wallet">Wallet</string>
+    <string name="module_wallet_desc">Coins &amp; transactions</string>
+    <string name="module_leaderboard">Leaderboard</string>
+    <string name="module_leaderboard_desc">Rankings &amp; scores</string>
+    <string name="module_profile">Profile</string>
+    <string name="module_profile_desc">Your CivicID card</string>
+    <string name="module_rewards">Rewards</string>
+    <string name="module_rewards_desc">Redeem vouchers</string>
+    <string name="module_challenges">Challenges</string>
+    <string name="module_challenges_desc">Join &amp; compete</string>
+    <string name="module_bin_verify">Bin Verify</string>
+    <string name="module_bin_verify_desc">QR &amp; NFC check-in</string>
+
+    <!-- ── Common input labels (shared across screens) ───────────────────── -->
+    <string name="label_email">Email address</string>
+    <string name="hint_email">you@example.com</string>
+    <string name="label_new_password">New password</string>
+    <string name="hint_new_password">Min 6 characters</string>
+    <string name="label_confirm_password">Confirm password</string>
+    <string name="hint_confirm_password">Re-enter new password</string>
+
+    <!-- ── Validation error messages ─────────────────────────────────────── -->
+    <string name="error_email_required">Email address is required.</string>
+    <string name="error_email_invalid">Enter a valid email address.</string>
+    <string name="error_password_too_short">Password must be at least 6 characters.</string>
+    <string name="error_passwords_no_match">Passwords do not match.</string>
+    <string name="error_field_required">This field is required.</string>
+
+    <!-- ── Content descriptions (accessibility) ──────────────────────────── -->
+    <string name="cd_back">Go back</string>
+    <string name="cd_lock">Lock icon</string>
+    <string name="cd_toggle_pass">Toggle password visibility</string>
+    <string name="cd_reset_icon">Reset password icon</string>
+    <string name="cd_email_icon">Email icon</string>
+
+</resources>

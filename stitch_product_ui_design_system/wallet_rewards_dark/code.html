@@ -1,0 +1,326 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallet &amp; Rewards Marketplace — CivicX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#146C43',
+        'on-success': '#FFFFFF',
+        'success-container': '#D1F2E1',
+        'on-success-container': '#0A3622',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'tier-silver': '#64748B',
+        'tier-gold': '#B45309',
+        'tier-diamond': '#0F766E',
+        'light-primary': '#163328',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2D4A3E',
+        'light-on-primary-container': '#D7F8E7',
+        'light-secondary': '#AC3400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBD0',
+        'light-on-secondary-container': '#5D1800',
+        'light-tertiary': '#452524',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDAD7',
+        'light-on-tertiary-container': '#2F1312',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9F7',
+        'light-on-background': '#1A1C1B',
+        'light-surface': '#F9F9F7',
+        'light-surface-dim': '#DADAD8',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F4F2',
+        'light-surface-container': '#EEEEEC',
+        'light-surface-container-high': '#E8E8E6',
+        'light-surface-container-highest': '#E2E3E1',
+        'light-on-surface': '#1A1C1B',
+        'light-surface-variant': '#DDE4DF',
+        'light-on-surface-variant': '#424844',
+        'light-outline': '#6E7470',
+        'light-outline-variant': '#C1C8C3',
+        'light-inverse-surface': '#2F3130',
+        'light-inverse-on-surface': '#F1F1EF',
+        'light-inverse-primary': '#ADCEBE',
+        'dark-primary': '#ADCEBE',
+        'dark-on-primary': '#19362B',
+        'dark-primary-container': '#2D4A3E',
+        'dark-on-primary-container': '#D7F8E7',
+        'dark-secondary': '#FFB59D',
+        'dark-on-secondary': '#5D1800',
+        'dark-secondary-container': '#832600',
+        'dark-on-secondary-container': '#FFDBD0',
+        'dark-tertiary': '#ECBBB7',
+        'dark-on-tertiary': '#472826',
+        'dark-tertiary-container': '#5E3B39',
+        'dark-on-tertiary-container': '#FFDAD7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121413',
+        'dark-on-background': '#E2E3E1',
+        'dark-surface': '#121413',
+        'dark-surface-dim': '#121413',
+        'dark-surface-bright': '#383A38',
+        'dark-surface-container-lowest': '#0D0F0E',
+        'dark-surface-container-low': '#1A1C1B',
+        'dark-surface-container': '#1E201F',
+        'dark-surface-container-high': '#282A29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E1',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C1C8C3',
+        'dark-outline': '#8B928E',
+        'dark-outline-variant': '#424844',
+        'dark-inverse-surface': '#E2E3E1',
+        'dark-inverse-on-surface': '#2F3130',
+        'dark-inverse-primary': '#476558',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[430px] mx-auto bg-dark-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Shared App Header -->
+    <header class="sticky top-0 z-20 bg-dark-surface border-b border-dark-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-DEFAULT bg-dark-primary text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">recycling</span>
+        </div>
+        <span class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">CivicWallet</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-dark-surface-container-low border border-dark-outline-variant">
+          <span class="material-symbols-outlined text-dark-secondary text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">monetization_on</span>
+          <span class="font-mono text-mono-sm text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">1,840</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="px-gutter-md pt-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- Wallet Balance Card -->
+      <section data-component-id="card-status-hero" data-component-type="card" data-component-variant="filled" class="rounded-lg bg-dark-primary-container text-dark-on-primary-container p-gutter-lg flex flex-col gap-gutter-md border border-dark-outline-variant">
+        <div class="flex items-center justify-between">
+          <span class="font-body text-label-md text-dark-on-primary-container" data-design-text-token="label-md">Available Balance</span>
+          <span class="font-mono text-mono-sm text-dark-on-primary-container" data-design-text-token="mono-sm">CX-2026-8419</span>
+        </div>
+        <div class="flex items-baseline gap-gutter-sm">
+          <h1 class="font-headline text-display-lg-mobile text-dark-on-primary-container tabular-nums" data-design-text-token="display-lg-mobile">1,840</h1>
+          <span class="font-body text-body-md text-dark-on-primary-container" data-design-text-token="body-md">CivicCoins</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-sm border-t border-dark-on-primary-container/15">
+          <button type="button" onclick="switchWalletTab(&#39;marketplace&#39;)" class="py-2 px-3 rounded-md bg-dark-secondary text-dark-on-secondary font-body text-label-md text-center">Redeem Rewards</button>
+          <button type="button" onclick="switchWalletTab(&#39;donate&#39;)" class="py-2 px-3 rounded-md bg-dark-surface-container-low text-dark-on-surface font-body text-label-md text-center">Donate to Cause</button>
+        </div>
+      </section>
+
+      <!-- Tabs: Marketplace / History / Donate -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="Wallet sections" class="flex border-b border-dark-outline-variant gap-gutter-lg">
+          <button role="tab" id="wtab-marketplace" aria-selected="true" onclick="switchWalletTab(&#39;marketplace&#39;)" class="pb-2.5 border-b-2 border-dark-primary text-dark-primary font-body text-label-lg">
+            <span data-design-text-token="label-lg">Marketplace</span>
+          </button>
+          <button role="tab" id="wtab-history" aria-selected="false" onclick="switchWalletTab(&#39;history&#39;)" class="pb-2.5 border-b-2 border-transparent text-dark-on-surface-variant font-body text-label-lg">
+            <span data-design-text-token="label-lg">Transactions</span>
+          </button>
+          <button role="tab" id="wtab-donate" aria-selected="false" onclick="switchWalletTab(&#39;donate&#39;)" class="pb-2.5 border-b-2 border-transparent text-dark-on-surface-variant font-body text-label-lg">
+            <span data-design-text-token="label-lg">Community Pool</span>
+          </button>
+        </div>
+
+        <!-- Marketplace Panel -->
+        <div id="wpanel-marketplace" class="pt-gutter-md flex flex-col gap-gutter-md">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant overflow-hidden flex flex-col">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBD-Wxoandg6LvVA4y_cZDF0QPuuID1lW8LDVD3TVRLJGBowl-5lc3ZSYmuO0N1tCUQ6vAuHv_zlnvpLqRM7XsXXXcDTG1Kz3a_JW7S7bIdKxnHMTB-yvl93IBHtcJoV0rX4gvJRcdTpqfUvWnSJ0g8arvboVGwjKOvh_JL7STXY1xr4_x-PITjAKhYTV3Ga0jCNAOjB8WAdfDmiN5ehiK3sS2-T4w4ybtzXooBjqmLUKPu4jaM2PQuh4DRw" alt="Metro Transit dark-rail pass" class="w-full h-36 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Zero-Waste Commuter Pass</h2>
+                  <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">Metro Transit Partner • 42 vouchers left</p>
+                </div>
+                <span class="font-mono text-mono-md text-dark-secondary tabular-nums shrink-0" data-design-text-token="mono-md">450</span>
+              </div>
+              <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">50% off a weekly metro pass across Zone 1 &amp; 2.</p>
+              <footer class="pt-gutter-sm border-t border-dark-outline-variant flex items-center justify-between">
+                <span class="font-body text-body-sm text-dark-primary" data-design-text-token="body-sm">Sufficient balance</span>
+                <button type="button" class="px-gutter-md py-2 rounded-md bg-dark-primary text-dark-on-primary font-body text-label-md">Redeem 450 Coins</button>
+              </footer>
+            </div>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Stainless Steel Refill Bottle</h2>
+                <p class="font-body text-body-sm text-dark-on-surface-variant" data-design-text-token="body-sm">EcoGoods Co-op • 18 left</p>
+              </div>
+              <span class="font-mono text-mono-md text-dark-secondary tabular-nums shrink-0" data-design-text-token="mono-md">900</span>
+            </div>
+            <footer class="pt-gutter-sm border-t border-dark-outline-variant flex items-center justify-between">
+              <span class="font-body text-body-sm text-dark-primary" data-design-text-token="body-sm">Sufficient balance</span>
+              <button type="button" class="px-gutter-md py-2 rounded-md bg-dark-primary text-dark-on-primary font-body text-label-md">Redeem 900 Coins</button>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Transaction History Panel -->
+        <div id="wpanel-history" hidden class="pt-gutter-md flex flex-col gap-gutter-sm">
+          <div class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant divide-y divide-dark-outline-variant">
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">PET Plastic Deposit</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Oak Park Bin #14 • Today, 09:42</p>
+              </div>
+              <span class="font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">+15</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Greenway Coffee Voucher</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Redeemed • Dec 10, 14:15</p>
+              </div>
+              <span class="font-mono text-mono-md text-dark-secondary tabular-nums" data-design-text-token="mono-md">-250</span>
+            </div>
+            <div class="p-gutter-md flex items-center justify-between">
+              <div>
+                <p class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">River Cleanup Mission</p>
+                <p class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Admin Verified • Dec 07, 11:30</p>
+              </div>
+              <span class="font-mono text-mono-md text-dark-primary tabular-nums" data-design-text-token="mono-md">+100</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Donate Panel -->
+        <div id="wpanel-donate" hidden class="pt-gutter-md flex flex-col gap-gutter-md">
+          <article class="rounded-lg bg-dark-surface-container-lowest border border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-dark-on-surface" data-design-text-token="headline-sm">Oak Park Tree Canopy Fund</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Every 200 CivicCoins donated plants one native sapling along the Oak Park Greenway.</p>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-dark-outline-variant">
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">12,400 / 15,000 Coins</span>
+              <button type="button" class="px-gutter-md py-2 rounded-md bg-dark-secondary text-dark-on-secondary font-body text-label-md">Donate 200 Coins</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Shared Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] z-30 bg-dark-surface-container-lowest border-t border-dark-outline-variant px-2 py-2 grid grid-cols-5 items-center">
+      <a href="../citizen-home/CitizenHome.html" class="flex flex-col items-center gap-0.5 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">home</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../civic-map/CivicMap.html" class="flex flex-col items-center gap-0.5 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">map</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Map</span>
+      </a>
+      <a href="../trash-scanner/TrashScanner.html" class="flex flex-col items-center gap-0.5 text-dark-secondary">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">qr_code_scanner</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Scan</span>
+      </a>
+      <a href="../wallet-rewards/WalletRewards.html" aria-current="page" class="flex flex-col items-center gap-0.5 text-dark-primary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">account_balance_wallet</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Wallet</span>
+      </a>
+      <a href="../civic-card-profile/CivicCardProfile.html" class="flex flex-col items-center gap-0.5 text-dark-on-surface-variant hover:text-dark-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">badge</span>
+        <span class="font-body text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    function switchWalletTab(tab) {
+      ['marketplace', 'history', 'donate'].forEach(t => {
+        const active = t === tab;
+        document.getElementById('wtab-' + t).setAttribute('aria-selected', String(active));
+        document.getElementById('wtab-' + t).className = active
+          ? 'pb-2.5 border-b-2 border-dark-primary text-dark-primary font-body text-label-lg'
+          : 'pb-2.5 border-b-2 border-transparent text-dark-on-surface-variant font-body text-label-lg';
+        document.getElementById('wpanel-' + t).hidden = !active;
+      });
+    }
+  </script>
+
+
+</body></html>

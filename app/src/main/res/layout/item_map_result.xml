@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_card_surface"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/gutter_md">
+
+    <FrameLayout
+        android:id="@+id/map_item_icon_bg"
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_segmented_track">
+
+        <ImageView
+            android:id="@+id/iv_map_item_icon"
+            android:layout_width="19dp"
+            android:layout_height="19dp"
+            android:layout_gravity="center"
+            android:contentDescription="Pin icon"
+            android:src="@drawable/ic_bin" />
+    </FrameLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tv_map_item_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Oak Park Smart Bin #14"
+            android:textAppearance="@style/TextAppearance.CivicX.TitleMd"
+            android:textColor="@color/civicx_on_surface" />
+
+        <TextView
+            android:id="@+id/tv_map_item_subtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Plastic, Metal, Glass • QR &amp; NFC"
+            android:textAppearance="@style/TextAppearance.CivicX.BodySm"
+            android:textColor="@color/civicx_on_surface_variant" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_map_item_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text="120 m"
+        android:textAppearance="@style/TextAppearance.CivicX.MonoSm"
+        android:textColor="@color/civicx_primary" />
+</LinearLayout>
