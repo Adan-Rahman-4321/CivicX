@@ -3,7 +3,6 @@ package com.civicx.app.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
-import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -12,39 +11,37 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.civicx.app.R;
-import com.civicx.app.backend.CivicXRepository;
+import com.civicx.app.backend.FirebaseAuthManager;
 
 /**
  * Forgot Password screen.
- * User enters their registered email address; the app simulates sending a
- * recovery link and then opens ResetPasswordActivity with the email pre-filled.
  *
- * Layout: ConstraintLayout  (demonstrates one of the three required layout types)
+ * Firebase Auth sends the official password-reset email to the user's inbox.
+ * The user clicks the link in that email to set a new password on Firebase's
+ * hosted page — no manual "new password" entry required in the app.
+ *
+ * Layout: ConstraintLayout
  */
 public class ForgotPasswordActivity extends AppCompatActivity {
 
     private EditText etEmail;
-    private CivicXRepository repo;
+    private FirebaseAuthManager firebaseAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_forgot_password);
 
-        repo = new CivicXRepository(this);
-
+        firebaseAuth = FirebaseAuthManager.getInstance(this);
         etEmail = findViewById(R.id.et_fp_email);
 
-        // Back arrow
         ImageView btnBack = findViewById(R.id.btn_fp_back);
-        btnBack.setOnClickListener(v -> finish());
+        if (btnBack != null) btnBack.setOnClickListener(v -> finish());
 
-        // "Send Reset Link" button
-        findViewById(R.id.btn_fp_send).setOnClickListener(v -> handleSend());
-
-        // "Back to Sign In" text link
         TextView tvBackSignIn = findViewById(R.id.tv_fp_back_signin);
-        tvBackSignIn.setOnClickListener(v -> finish());
+        if (tvBackSignIn != null) tvBackSignIn.setOnClickListener(v -> finish());
+
+        findViewById(R.id.btn_fp_send).setOnClickListener(v -> handleSend());
     }
 
     private void handleSend() {
@@ -61,24 +58,22 @@ public class ForgotPasswordActivity extends AppCompatActivity {
             return;
         }
 
-        // Simulate checking if the email exists in the local DB
-        boolean emailExists = repo.emailExists(email);
-        if (!emailExists) {
-            // Show a neutral message so we don't expose whether the account exists
-            Toast.makeText(this,
-                    getString(R.string.fp_recovery_sent_msg),
-                    Toast.LENGTH_LONG).show();
-            // Still navigate so the demo flow works end-to-end
-        } else {
-            Toast.makeText(this,
-                    getString(R.string.fp_recovery_sent_msg),
-                    Toast.LENGTH_LONG).show();
-        }
-
-        // Navigate to Reset Password screen, passing the email
-        Intent intent = new Intent(this, ResetPasswordActivity.class);
-        intent.putExtra(ResetPasswordActivity.EXTRA_EMAIL, email);
-        startActivity(intent);
-        finish();
+        // Firebase sends a real password-reset email
+        firebaseAuth.sendPasswordResetEmail(email, new FirebaseAuthManager.VoidCallback() {
+            @Override public void onSuccess() {
+                Toast.makeText(ForgotPasswordActivity.this,
+                        "Reset link sent to " + email + ". Check your inbox.",
+                        Toast.LENGTH_LONG).show();
+                // Go back to Sign In
+                Intent i = new Intent(ForgotPasswordActivity.this, SignInActivity.class);
+                i.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(i);
+                finish();
+            }
+            @Override public void onFailure(String errorMessage) {
+                Toast.makeText(ForgotPasswordActivity.this,
+                        errorMessage, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }

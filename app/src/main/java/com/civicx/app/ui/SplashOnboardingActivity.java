@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat;
 
 import com.civicx.app.R;
 import com.civicx.app.backend.CivicXRepository;
+import com.civicx.app.backend.FirebaseAuthManager;
 import com.civicx.app.backend.JwtSessionManager;
 import com.civicx.app.model.User;
 import com.google.android.material.button.MaterialButton;
@@ -33,6 +34,20 @@ public class SplashOnboardingActivity extends AppCompatActivity {
 
         CivicXRepository repo = new CivicXRepository(this);
         JwtSessionManager session = repo.getSessionManager();
+
+        // 1. Check Firebase Auth session first (most authoritative)
+        FirebaseAuthManager firebaseAuthManager = FirebaseAuthManager.getInstance(this);
+        if (firebaseAuthManager.isSignedIn()) {
+            com.google.firebase.auth.FirebaseUser fbUser = firebaseAuthManager.getCurrentUser();
+            User user = repo.createOrSyncFirebaseUser(
+                    fbUser.getUid(), fbUser.getEmail(), fbUser.getDisplayName());
+            if (user != null) {
+                routeAuthenticatedUser(user);
+                return;
+            }
+        }
+
+        // 2. Fall back to local JWT session (demo / offline users)
         if (session.hasValidSession()) {
             User user = repo.getCurrentUser();
             if (user != null) {

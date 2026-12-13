@@ -159,6 +159,91 @@ public class CivicXRepository {
         return exists;
     }
 
+    /**
+     * Firebase Authentication Integration.
+     *
+     * Called after a successful Firebase sign-in/registration.
+     * Looks up the local SQLite user by email:
+     *   - If found  → starts a local session and returns the User.
+     *   - If not found → creates a new local user record (first-time Firebase user)
+     *     then starts a session and returns the new User.
+     *
+     * This keeps Firebase as the authentication authority while SQLite
+     * remains the authorization / data store.
+     *
+     * @param firebaseUid  FirebaseUser.getUid()
+     * @param email        FirebaseUser.getEmail()
+     * @param displayName  FirebaseUser.getDisplayName() — may be null for email/password accounts
+     */
+    public User createOrSyncFirebaseUser(String firebaseUid, String email, String displayName) {
+        if (email == null || email.trim().isEmpty()) return null;
+
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+
+        // 1. Try to find existing user by email
+        try (Cursor c = db.rawQuery(
+                "SELECT * FROM users WHERE LOWER(email_or_phone) = LOWER(?)",
+                new String[]{email.trim()})) {
+            if (c.moveToFirst()) {
+                User existing = readUser(c);
+                // Store the Firebase UID in the local record if not already set
+                db.execSQL(
+                        "UPDATE users SET firebase_uid = ? WHERE id = ? AND (firebase_uid IS NULL OR firebase_uid = '')",
+                        new Object[]{firebaseUid, existing.id});
+                sessionManager.saveSession(existing.id, existing.civicId, existing.role);
+                return existing;
+            }
+        }
+
+        // 2. No local record — create one for this Firebase user
+        String name = (displayName != null && !displayName.trim().isEmpty())
+                ? displayName.trim() : email.split("@")[0];
+        String civicId = generateUniqueCivicId(db);
+        long now = System.currentTimeMillis();
+
+        ContentValues cv = new ContentValues();
+        cv.put("firebase_uid", firebaseUid);
+        cv.put("civic_id", civicId);
+        cv.put("full_name", name);
+        cv.put("email_or_phone", email.trim());
+        cv.put("password_hash", "FIREBASE_AUTH"); // no local password needed
+        cv.put("auth_provider", "FIREBASE");
+        cv.put("role", "CITIZEN");
+        cv.put("location_area", "Oak Park District");
+        cv.put("university", "Metro State University");
+        cv.put("workplace", "Community Member");
+        cv.put("contact_info", email.trim());
+        cv.put("civic_score", 50);
+        cv.put("cumulative_coins", 50);
+        cv.put("wallet_balance", 50);
+        cv.put("streak_count", 1);
+        cv.put("last_action_date", todayIso());
+        cv.put("verified_actions_count", 0);
+        cv.put("tier", "Bronze");
+        cv.put("status", "ACTIVE");
+        cv.put("push_enabled", 1);
+        cv.put("email_enabled", 1);
+        cv.put("created_at", now);
+
+        long id = db.insert("users", null, cv);
+        if (id > 0) {
+            insertTransactionInternal(db, id, "CREDIT", 50, "Welcome CivicX Bonus", "CivicID Issued: " + civicId, now);
+            insertNotificationInternal(db, id, "SYSTEM",
+                    "Welcome to CivicX! Your CivicID is " + civicId + ".", now);
+            sessionManager.saveSession(id, civicId, "CITIZEN");
+            return getUserById(id);
+        }
+        return null;
+    }
+
+    /** Updates the location area for a user — called after Firebase registration when area is provided. */
+    public void updateUserArea(long userId, String area) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        ContentValues cv = new ContentValues();
+        cv.put("location_area", area.trim());
+        db.update("users", cv, "id = ?", new String[]{String.valueOf(userId)});
+    }
+
     public User getCurrentUser() {
         long uid = sessionManager.getCurrentUserId();
         if (uid <= 0) return null;
@@ -1301,6 +1386,9 @@ public class CivicXRepository {
         u.pushEnabled = c.getInt(c.getColumnIndexOrThrow("push_enabled")) == 1;
         u.emailEnabled = c.getInt(c.getColumnIndexOrThrow("email_enabled")) == 1;
         u.createdAt = c.getLong(c.getColumnIndexOrThrow("created_at"));
+        // firebase_uid column added in DB v2 — may be absent in old cursors
+        int fbUidIdx = c.getColumnIndex("firebase_uid");
+        if (fbUidIdx >= 0) u.firebaseUid = c.getString(fbUidIdx);
         return u;
     }
 

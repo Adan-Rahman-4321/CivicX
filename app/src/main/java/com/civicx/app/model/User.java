@@ -23,6 +23,7 @@ public class User {
     public boolean pushEnabled;
     public boolean emailEnabled;
     public long createdAt;
+    public String firebaseUid; // Firebase Auth UID — links Firebase identity to this local record
 
     public static String computeTier(int cumulativeCoins) {
         if (cumulativeCoins >= 20000) return "Diamond";

@@ -22,6 +22,7 @@ import androidx.fragment.app.Fragment;
 
 import com.civicx.app.R;
 import com.civicx.app.backend.CivicXRepository;
+import com.civicx.app.backend.FirebaseAuthManager;
 import com.civicx.app.model.User;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.navigation.NavigationView;
@@ -249,6 +250,9 @@ public class MainActivity extends AppCompatActivity
     }
 
     private void signOut() {
+        // Sign out from Firebase Auth (clears Firebase session + Google token)
+        FirebaseAuthManager.getInstance(this).signOut(this);
+        // Also clear the local JWT session
         repo.getSessionManager().clearSession();
         Intent intent = new Intent(this, SignInActivity.class);
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

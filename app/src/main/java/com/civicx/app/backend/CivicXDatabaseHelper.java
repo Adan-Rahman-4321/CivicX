@@ -15,7 +15,7 @@ import java.util.Locale;
 public class CivicXDatabaseHelper extends SQLiteOpenHelper {
 
     public static final String DB_NAME = "civicx_platform.db";
-    private static final int DB_VERSION = 1;
+    private static final int DB_VERSION = 2;
 
     private static volatile CivicXDatabaseHelper instance;
 
@@ -44,6 +44,17 @@ public class CivicXDatabaseHelper extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+        // Version 1 → 2: add firebase_uid column (non-destructive migration)
+        if (oldVersion < 2) {
+            try {
+                db.execSQL("ALTER TABLE users ADD COLUMN firebase_uid TEXT");
+            } catch (Exception ignored) {
+                // Column may already exist on some devices — safe to ignore
+            }
+            // If further upgrade needed in future, add more blocks below
+            if (oldVersion == 1 && newVersion == 2) return;
+        }
+        // Full reset for any other upgrade path
         db.execSQL("DROP TABLE IF EXISTS admin_audit_logs");
         db.execSQL("DROP TABLE IF EXISTS notifications");
         db.execSQL("DROP TABLE IF EXISTS dumping_reports");
@@ -88,7 +99,8 @@ public class CivicXDatabaseHelper extends SQLiteOpenHelper {
                 "status TEXT NOT NULL DEFAULT 'ACTIVE'," +
                 "push_enabled INTEGER NOT NULL DEFAULT 1," +
                 "email_enabled INTEGER NOT NULL DEFAULT 1," +
-                "created_at INTEGER NOT NULL" +
+                "created_at INTEGER NOT NULL," +
+                "firebase_uid TEXT" +
                 ")");
 
         db.execSQL("CREATE TABLE friends (" +
